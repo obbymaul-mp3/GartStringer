@@ -215,3 +215,35 @@ def forge():
     for _ in range(40):
         x,y=rnd.randrange(N),rnd.randrange(60,186); a[y,x]=V(1,.7,.3) if rnd.random()<.6 else V(1,.37,.7)
     return fin(a)
+
+def arcade():
+    """The 8-bit world: the fantasy land as an old console would draw it. Sixty cells by sixty, four pixels a cell, flat colours, no dither."""
+    rnd=random.Random(31)
+    def hx(c): return [int(c[i:i+2],16)/255 for i in (1,3,5)]
+    C=np.zeros((60,60,3),np.float32)
+    for y0,y1,c in ((0,10,'#1a1040'),(10,18,'#2a1a6e'),(18,24,'#5a2a8e'),(24,29,'#b0387a'),(29,36,'#ff7a5a')): C[y0:y1]=hx(c)
+    for _ in range(22): C[rnd.randrange(0,17),rnd.randrange(60)]=hx('#f4e6c4')
+    for y in range(60):                                                 # the sun, a darker band low on it
+        for x in range(60):
+            if (x-45)**2+(y-27)**2<=81: C[y,x]=hx('#ffd24a') if y<29 else hx('#ff9a3a')
+    for cx,cy,w in ((6,11,7),(31,6,6),(50,13,5)):                       # clouds, in blocks
+        C[cy,cx:cx+w]=hx('#f4e6c4'); C[cy-1,cx+1:cx+w-2]=hx('#f4e6c4'); C[cy+1,cx+1:cx+w-1]=hx('#9a88e6')
+    hill=[33,33,32,32,31,31,31,32,32,33,33,34,34,33,32,31,30,30,30,31,32,33,33,34,34,34,33,32,32,31,31,31,32,33,33,34,34,33,32,31,30,29,29,29,30,31,32,33,33,34,34,34,33,33,32,32,32,33,33,34]
+    for x in range(60): C[hill[x]:36,x]=hx('#2a1a6e')
+    C[35]=hx('#4fd66a'); C[36]=hx('#2a9a4a')
+    for y in range(37,60):
+        for x in range(60): C[y,x]=hx('#7a4a2a') if ((x//2)+(y//2))%2 else hx('#5a3420')
+    S,D,K=hx('#9a88e6'),hx('#5a3fa8'),hx('#1a1040')
+    C[25:35,13:26]=S; C[25:35,22:26]=D                                   # the keep
+    for x in range(13,26,2): C[24,x]=S
+    for x0 in (10,25):                                                  # two towers
+        C[20:35,x0:x0+4]=S; C[20:35,x0+3]=D
+        for x in (x0,x0+2): C[19,x]=S
+    C[31:35,18:20]=K; C[30,18:20]=K
+    for x,y in ((15,28),(22,28),(11,23),(26,23)): C[y,x]=hx('#f2c14e')
+    C[15:19,11]=hx('#f4e6c4'); C[15,12:14]=hx('#ff5fb4'); C[16,12]=hx('#ff5fb4')
+    for x in (18,19): C[35:38,x]=hx('#f4e6c4')
+    for tx in (4,34,55):                                                # trees
+        C[32:35,tx]=hx('#5a3420'); C[29:32,tx-1:tx+2]=hx('#2a9a4a'); C[29,tx-1]=hx('#4fd66a'); C[28,tx]=hx('#2a9a4a')
+    a=np.repeat(np.repeat(C,4,0),4,1)
+    return fin(a)

@@ -37,7 +37,7 @@ BASE = [
 ]
 assert len(BASE) == 64
 WORLDS = [('castle', '#ff5fb4', 0, 240, 24), ('cathedral', '#ff8a4a', 30, 160, 32), ('dungeon', '#4fd6c8', 24, 160, 34),
-          ('shrine', '#7a6cff', 40, 160, 28), ('forest', '#73ffbf', 40, 160, 22), ('forge', '#ff5980', 50, 160, 58)]
+          ('shrine', '#7a6cff', 40, 160, 28), ('forest', '#73ffbf', 40, 160, 22), ('arcade', '#ff5980', 40, 160, 34)]
 # (painter, the world's colour, the first row kept, rows kept, the row within those where the 90-row window starts)
 
 _orig = scenes.fin
@@ -50,6 +50,10 @@ def near(src, pal): return np.concatenate([((src[i:i + 8000, None] - pal[None]) 
 def quant(a, n=16, acc=5):
     """sixteen colours: eleven by median cut, then five for whatever those serve worst (a lit window, a pennant, a flame)"""
     a = np.clip(a, 0, 1); flat = a.reshape(-1, 3)
+    u, inv = np.unique(np.round(flat * 255).astype(np.uint8), axis=0, return_inverse=True)
+    if len(u) <= n:                                                   # flat art (the 8-bit world): its own colours, exactly, no dither
+        pal = np.zeros((n, 3), np.float32); pal[:len(u)] = u / 255.0
+        return inv.reshape(240, 240).astype(np.uint8), pal
     q = Image.fromarray((a * 255).astype(np.uint8), 'RGB').quantize(colors=n - acc, method=Image.MEDIANCUT, dither=Image.NONE, kmeans=2)
     pal = np.array(q.getpalette()[:3 * (n - acc)], np.float32).reshape(-1, 3) / 255
     q5 = np.round(flat * 15) / 15
@@ -108,7 +112,7 @@ SPOTS = [
     [(176, 84, 0), (66, 112, 1), (133, 98, 2)],                                                                        # the ghosts
     [(124, 94, 0), (60, 146, 4), (188, 146, 4), (124, 84, 1), (114, 76, 1), (134, 72, 1)],                              # the gem, the braziers, motes over the sword
     [(_rr.randrange(10, 230), _rr.randrange(106, 148), 0) for _ in range(16)],                                         # the fireflies
-    [(30, 186, 0), (70, 188, 0), (104, 186, 0), (140, 187, 0), (176, 188, 0), (212, 186, 0)],                           # where the lava spits
+    [(x * 4, 132, k) for k, x in enumerate((7, 30, 37, 41, 45, 49, 52))],                                          # the 8-bit world: gem blocks on the grass (their colour)
 ]
 W('static const uint8_t SCN_NSPOT[FB_NTHEME] = {' + ', '.join(str(len(sp)) for sp in SPOTS) + '};')
 W('static const uint8_t SCN_SPOT[FB_NTHEME][16][3] = {      /* x and y in the window, a size */')
