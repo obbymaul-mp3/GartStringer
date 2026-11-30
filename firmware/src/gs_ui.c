@@ -181,7 +181,7 @@ static void ui_midi_push(uint32_t st, uint32_t d1, uint32_t d2)
         ui_mq_w++;
     }
 }
-static const char *const UI_WORLD[GS_NWORLD] = {"TRANCE", "HOUSE", "TECHNO", "GARAGE", "AMBIENT", "BASS"};
+static const char *const UI_WORLD[GS_NWORLD] = {"TRANCE", "HOUSE", "TECHNO", "GARAGE", "AMBIENT", "8-BIT"};
 
 #include "gs_chord.c"
 
@@ -1243,7 +1243,7 @@ static int vz_tower_h(int mode, int j, uint32_t now, int det, int col, int fbk)
 
 static void vz_towers(uint32_t now)
 {
-    static const uint8_t NT[GS_NMODE] = {7, 6, 3, 3, 5, 5, 6, 3, 4, 7, 3};
+    static const uint8_t NT[GS_NMODE] = {7, 6, 3, 3, 5, 5, 6, 3, 4, 7, 3, 2};
     int mode = gs.p[P_MODE] % GS_NMODE, n = NT[mode], j, det = ui_lv(P_DET), mix = ui_lv(P_MIX), col = ui_lv(P_COL);
     int sp = 190 / n, wpx = n > 5 ? 13 : (n > 3 ? 18 : 28), bias = gs.level > 14 ? 2 : 0;
     g3_cam(VX + VW / 2, VY + 60, 250, 250, 40);
@@ -2368,7 +2368,7 @@ static void ui_title(int a, uint32_t now)
  * in the gold lettering and which of the six it is. */
 static void ui_splash(int w, int a, uint32_t now)
 {
-    static const char *const NM[GS_NWORLD] = {"Trance", "House", "Techno", "Garage", "Ambient", "Bass"};
+    static const char *const NM[GS_NWORLD] = {"Trance", "House", "Techno", "Garage", "Ambient", "8-Bit"};
     char b[16], *p;
     (void)a;
     w = (int)((uint32_t)w % GS_NWORLD);

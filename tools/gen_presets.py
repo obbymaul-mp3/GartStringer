@@ -160,6 +160,9 @@ def pad(**k):
 BASS = dict(OCT=1, VMODE=2, GLIDE=14, AA=0, AR=20, CHOR=0, DLY=0, REV=6, RSZ=24, SGATE=80)
 def bass(**k):
     d = dict(BASS); d.update(k); return d
+CHIP = dict(MODE=11, MIX=0, DET=0, SUB=0, OCT=2, CUT=127, RES=0, FENV=0, KEY=0, AA=0, AD=64, AS=100, AR=14, CHOR=0, DLY=0, REV=0, RSZ=30, DRV=0, SGATE=70)
+def chip(**k):
+    d = dict(CHIP); d.update(k); return d
 NEW2 = [
  # ---- ambient: slow, wide, drifting
  (4, "Slow Dawn", 84, pad(MODE=2, DET=44, MIX=64, COL=40, CUT=60, RES=18, FTYPE=1, FENV=30, LRATE=10, LAMT=40, LDST=3, TAPE=40, DRIFT=70, CON=1, CSCL=0, CVOI=5)),
@@ -186,31 +189,32 @@ NEW2 = [
  (4, "Cathedral", 70, pad(MODE=6, DET=20, MIX=90, COL=90, CUT=96, RES=8, FENV=10, AA=30, AR=110, REV=127, RSZ=127, DRIFT=30, CON=1, CSCL=1, CVOI=3)),
  (4, "Low Sun", 74, pad(MODE=0, DET=90, MIX=100, SUB=20, CUT=50, RES=20, FTYPE=1, FENV=20, TAPE=110, DRIFT=80, LRATE=4, LAMT=40, LDST=1)),
  (4, "Ghost Tones", 80, pad(MODE=4, DET=40, MIX=70, COL=70, CUT=72, RES=80, FTYPE=4, FENV=20, AA=90, LRATE=5, LAMT=90, LDST=1, LSHP=1, DRIFT=127, DLY=70, DFB=70)),
- # ---- bass: loud, distorted, sliding
- (5, "Dirt 808", 150, bass(MODE=4, DET=0, MIX=20, SUB=120, COL=10, CUT=50, RES=14, FENV=40, AD=96, AS=40, AR=40, FA=0, FD=40, FS=0, GLIDE=40, DRV=96)),
- (5, "Victim", 160, bass(MODE=0, DET=30, MIX=60, SUB=60, CUT=56, RES=70, FTYPE=5, FENV=80, AD=50, AS=70, FA=0, FD=40, FS=10, DRV=110, CRU=24)),
- (5, "Donk Smash", 150, bass(MODE=7, DET=10, MIX=90, COL=70, OCT=2, CUT=90, RES=20, FENV=30, AD=40, AS=0, AR=24, VMODE=1, DRV=100, SGATE=50)),
- (5, "Hyper Reese", 160, bass(MODE=10, DET=90, MIX=90, SUB=50, CUT=60, RES=40, FTYPE=1, FENV=40, AD=60, AS=100, CHOR=60, DRV=56, DRIFT=30)),
- (5, "Blown Sub", 140, bass(MODE=4, DET=0, MIX=0, SUB=127, COL=0, CUT=40, RES=10, FENV=20, AD=80, AS=90, AR=30, GLIDE=30, DRV=127, CRU=30)),
- (5, "Growler", 150, bass(MODE=10, DET=70, MIX=80, SUB=40, CUT=46, RES=84, FTYPE=4, FENV=60, AD=60, LRATE=80, LAMT=70, LDST=1, LSHP=1, DRV=110, AS=110)),
- (5, "Wobble", 140, bass(MODE=0, DET=20, MIX=40, SUB=70, CUT=40, RES=60, FTYPE=1, FENV=10, AD=60, AS=110, LRATE=76, LAMT=110, LDST=1, DRV=70)),
- (5, "Screech Bass", 165, bass(MODE=1, DET=50, MIX=60, COL=110, SUB=40, CUT=70, RES=90, FTYPE=2, FENV=50, AD=50, AS=90, LRATE=84, LAMT=40, LDST=3, LSHP=1, DRV=110)),
- (5, "FM Punch", 155, bass(MODE=5, DET=4, MIX=110, COL=30, CUT=84, RES=20, FTYPE=1, FENV=70, AD=40, AS=20, FA=0, FD=30, FS=0, VMODE=1, DRV=70, SGATE=50)),
- (5, "Rubber", 145, bass(MODE=3, DET=10, MIX=30, SUB=50, COL=40, CUT=56, RES=50, FTYPE=1, FENV=70, AD=44, AS=40, FA=0, FD=40, FS=0, GLIDE=36, DRV=50)),
- (5, "Crushed Sine", 160, bass(MODE=4, DET=0, MIX=10, SUB=110, COL=10, CUT=70, RES=10, FENV=10, AD=70, AS=90, GLIDE=24, DRV=60, CRU=70)),
- (5, "Laser Bass", 170, bass(MODE=3, DET=0, MIX=10, COL=20, CUT=40, RES=116, FTYPE=5, FENV=120, AD=36, AS=20, FA=0, FD=26, FS=0, VMODE=1, DRV=90, SGATE=50)),
- (5, "Metal Sub", 150, bass(MODE=8, DET=30, MIX=50, COL=40, SUB=110, CUT=64, RES=30, FTYPE=1, FENV=40, AD=50, AS=60, DRV=84)),
- (5, "Square Push", 150, bass(MODE=2, DET=4, MIX=0, COL=64, SUB=60, CUT=70, RES=30, FENV=30, AD=50, AS=100, GLIDE=20, DRV=70)),
- (5, "Hoover Low", 160, bass(MODE=0, DET=112, MIX=110, SUB=40, CUT=76, RES=30, FENV=30, AA=2, AD=60, AS=100, GLIDE=44, CHOR=80, DRV=80, REV=20)),
- (5, "Pump Bass", 150, bass(MODE=0, DET=40, MIX=70, SUB=80, CUT=56, RES=30, FTYPE=1, FENV=20, AA=1, AD=60, AS=112, AR=30, GPAT=14, GRATE=1, GDEP=120, GSMO=60, DRV=70)),
- (5, "Bit Donk", 165, bass(MODE=7, DET=20, MIX=110, COL=100, OCT=2, CUT=100, RES=30, FENV=20, AD=36, AS=0, AR=20, VMODE=1, DRV=80, CRU=60, SGATE=50)),
- (5, "Noise Bass", 150, bass(MODE=9, MIX=60, COL=30, SUB=110, CUT=50, RES=70, FTYPE=2, FENV=60, AD=44, AS=50, FA=0, FD=40, FS=10, DRV=90)),
- (5, "Acid Smash", 155, bass(MODE=0, DET=0, MIX=0, SUB=30, CUT=44, RES=112, FTYPE=5, FENV=90, KEY=30, AD=40, AS=30, FA=0, FD=36, FS=0, GLIDE=20, DRV=120)),
- (5, "Sub Glide", 140, bass(MODE=4, DET=0, MIX=0, SUB=127, COL=0, CUT=36, RES=10, FENV=10, AA=1, AD=70, AS=112, AR=40, GLIDE=70, DRV=30)),
- (5, "Fuzz Organ", 150, bass(MODE=6, DET=20, MIX=30, COL=20, CUT=80, RES=14, FENV=20, AD=40, AS=40, VMODE=1, DRV=110, SGATE=60)),
- (5, "Tear Out", 170, bass(MODE=10, DET=110, MIX=100, SUB=30, CUT=60, RES=70, FTYPE=2, FENV=40, AD=60, AS=100, LRATE=96, LAMT=90, LDST=1, LSHP=2, DRV=110, CRU=30)),
- (5, "Chip Bass", 165, bass(MODE=2, DET=0, MIX=0, COL=20, SUB=40, OCT=2, CUT=110, RES=10, FENV=10, AD=40, AS=80, VMODE=1, DRV=40, CRU=84, SGATE=60)),
- (5, "Wall", 160, bass(MODE=0, DET=100, MIX=96, SUB=70, CUT=84, RES=24, FENV=30, AA=1, AD=70, AS=110, AR=30, CHOR=90, DRV=50, REV=24)),
+ # ---- 8-bit: an old sound chip's voices (MODE 11). Nothing smoothed, the filter open, no chorus, little room.
+ #      COL picks the wave: 0-63 pulses of an eighth, a quarter, three eighths and a half; 64 triangle; 80 saw; 96 table; 112 noise, 120 short noise
+ (5, "Square Hero", 150, chip(COL=56, AS=112, AR=18, VMODE=2, GLIDE=6, LRATE=72, LAMT=16, DLY=30, DTIM=2, DFB=40)),
+ (5, "Thin Pulse", 150, chip(COL=8, AS=108, AR=16, VMODE=2, LRATE=74, LAMT=12)),
+ (5, "Quarter Echo", 140, chip(COL=24, AD=50, AS=60, AR=24, DLY=84, DTIM=2, DFB=62)),
+ (5, "Duty Sweep", 140, chip(COL=32, AS=112, AR=20, LRATE=40, LAMT=110, LDST=3, LSHP=1, VMODE=2)),
+ (5, "Tri Bass", 150, chip(COL=72, OCT=1, AD=50, AS=90, AR=10, VMODE=1)),
+ (5, "Tri Flute", 132, chip(COL=72, OCT=3, AA=6, AS=112, AR=22, VMODE=2, GLIDE=10, LRATE=70, LAMT=20, DLY=40, DTIM=2, DFB=44)),
+ (5, "Chip Arp", 150, chip(COL=24, AD=40, AS=70, AR=12, AON=1, APAT=0, ARATE=4, ARNG=2, AGATE=70)),
+ (5, "Octave Runner", 160, chip(COL=56, AD=36, AS=40, AR=10, AON=1, APAT=2, ARATE=3, ARNG=3, AGATE=50, DLY=40, DTIM=2, DFB=40)),
+ (5, "Chord Blip", 140, chip(COL=40, AD=40, AS=80, AR=12, AON=1, APAT=0, ARATE=5, ARNG=1, AGATE=90, CON=1, CSCL=0, CVOI=0)),
+ (5, "Coin Ding", 150, chip(COL=56, OCT=4, AD=48, AS=0, AR=40, FA=0, FD=14, FS=0, M1S=2, M1D=0, M1A=37, DLY=20, DTIM=2, DFB=30)),
+ (5, "Jump", 150, chip(COL=24, OCT=3, AD=34, AS=0, AR=20, FA=0, FD=40, FS=0, VMODE=1, M1S=2, M1D=0, M1A=0)),
+ (5, "Laser Zap", 160, chip(COL=8, OCT=3, AD=36, AS=0, AR=20, FA=0, FD=32, FS=0, VMODE=1, M1S=2, M1D=0, M1A=127, M2S=2, M2D=0, M2A=127)),
+ (5, "Power Up", 160, chip(COL=72, OCT=3, AD=30, AS=60, AR=10, AON=1, APAT=0, ARATE=5, ARNG=4, AGATE=60)),
+ (5, "Explosion", 140, chip(COL=116, OCT=2, AD=72, AS=0, AR=60, FA=0, FD=66, FS=0, VMODE=1, M1S=2, M1D=0, M1A=127, M2S=2, M2D=0, M2A=100, CRU=30)),
+ (5, "Engine Buzz", 130, chip(COL=124, OCT=1, AS=112, AR=20, VMODE=2, GLIDE=30, LRATE=20, LAMT=30)),
+ (5, "Table Organ", 124, chip(COL=104, MIX=90, DET=30, AA=4, AS=112, AR=30, DLY=20, DTIM=2, DFB=30)),
+ (5, "Twin Squares", 145, chip(COL=56, MIX=127, DET=60, AS=112, AR=20, VMODE=2, GLIDE=8)),
+ (5, "Saw Chip", 150, chip(COL=88, MIX=60, DET=30, AS=108, AR=18, VMODE=2, LRATE=72, LAMT=10)),
+ (5, "Chip Bass", 150, chip(COL=24, OCT=1, AD=40, AS=30, AR=10, VMODE=1)),
+ (5, "Sub Square", 140, chip(COL=56, OCT=1, AS=116, AR=12, VMODE=2, GLIDE=12)),
+ (5, "Pulse Bell", 132, chip(COL=8, OCT=3, MIX=70, DET=24, AD=60, AS=0, AR=56, DLY=70, DTIM=5, DFB=56)),
+ (5, "Warp Down", 140, chip(COL=40, OCT=3, AD=80, AS=0, AR=40, FA=0, FD=76, FS=0, VMODE=1, M1S=2, M1D=0, M1A=127, M2S=1, M2D=0, M2A=84, LRATE=96)),
+ (5, "Glide Square", 140, chip(COL=40, AS=112, AR=20, VMODE=2, GLIDE=44, LRATE=70, LAMT=14, DLY=44, DTIM=2, DFB=46)),
+ (5, "Computer", 150, chip(COL=24, OCT=3, AS=112, AR=8, VMODE=1, LRATE=110, LSHP=3, M1S=1, M1D=0, M1A=127, M2S=1, M2D=3, M2A=100)),
 ]
 WORLD0 = [0, 32, 48, 64, 80]                      # the first eighty: where each world starts
 

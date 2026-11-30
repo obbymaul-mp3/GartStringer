@@ -42,9 +42,9 @@ enum {
                      /* chords: on, key, scale, layout (top, top lock, side, side lock), voicing */
     P_N
 };
-#define GS_NMODE 11
+#define GS_NMODE 12
 #define GS_NFT 6
-static const char *const GS_MODE_NAME[GS_NMODE] = {"SUPERSAW", "HYPERSYNC", "PWM STACK", "ROLL BASS", "FEEDBACK", "FM KEYS", "ORGAN", "DONK", "METAL", "NOISE", "REESE"};
+static const char *const GS_MODE_NAME[GS_NMODE] = {"SUPERSAW", "HYPERSYNC", "PWM STACK", "ROLL BASS", "FEEDBACK", "FM KEYS", "ORGAN", "DONK", "METAL", "NOISE", "REESE", "8-BIT"};
 static const char *const GS_FT_NAME[GS_NFT] = {"LOW 12", "LOW 24", "BAND", "HIGH", "VOWEL", "ACID"};
 static const char *const GS_LDST_NAME[5] = {"PITCH", "FILTER", "AMP", "COLOUR", "DETUNE"};
 static const char *const GS_LSHP_NAME[4] = {"SINE", "TRI", "SQUARE", "S+H"};
@@ -710,6 +710,11 @@ static void gs_voices(int32_t *mix, uint32_t n)
             finc[0] = inc * (2u + (uint32_t)col / 4u);
             finc[1] = inc;
             break;
+        case 11:                                                 /* 8-bit: an old sound chip's voice and a second a little off it; its noise is clocked by the key */
+            finc[0] = inc;
+            finc[1] = inc + (uint32_t)(((uint64_t)inc * (uint32_t)det) >> 13);
+            finc[2] = inc * 8u;
+            break;
         case 10:                                                 /* reese: two saws pulled apart and one an octave under, beating slowly */
             finc[0] = inc + (uint32_t)(((uint64_t)inc * (uint32_t)det) >> 14);
             finc[1] = inc - (uint32_t)(((uint64_t)inc * (uint32_t)det) >> 14);
@@ -820,6 +825,39 @@ static void gs_voices(int32_t *mix, uint32_t n)
                     if (v->ph[0] < o)
                         v->fb[0] = (int32_t)(sk_rand() & 0xFFFFu) - 32768;
                     s = (v->fb[0] * (127 - mixv) + SK_SIN[(v->ph[1] >> 22) & 1023u] * mixv) / 130;   /* MIX: a sine at the note under it */
+                    break;
+                }
+                case 11: {
+                    /* 8-bit. COLOUR picks the wave, in eight steps: four pulses (an eighth, a quarter, three eighths, a half), a triangle and a saw
+                     * of sixteen levels, a 32-step wave of the kind the old chips kept in a table, and the chip's noise (a 15-bit shift register;
+                     * the upper half of its step makes it short and metallic). Nothing is smoothed: the steps and the aliasing are the sound. */
+                    static const int8_t WT[32] = {0, 6, 11, 14, 15, 14, 12, 9, 7, 6, 7, 9, 10, 9, 6, 2, -2, -6, -9, -10, -9, -7, -6, -7, -9, -12, -14, -15, -14, -11, -6, 0};
+                    int32_t z = (col >> 4) & 7, w[2];
+                    uint32_t o = v->ph[2];
+                    v->ph[0] += finc[0];
+                    v->ph[1] += finc[1];
+                    v->ph[2] += finc[2];
+                    if (z == 7) {
+                        if (!v->fb[0])
+                            v->fb[0] = 1;
+                        if (v->ph[2] < o) {
+                            uint32_t l = (uint32_t)v->fb[0], bit = (l ^ (l >> ((col & 8) ? 6 : 1))) & 1u;
+                            v->fb[0] = (int32_t)(((l >> 1) | (bit << 14)) & 0x7FFFu);
+                        }
+                        w[0] = w[1] = (v->fb[0] & 1) ? 13 : -13;
+                    } else
+                        for (k = 0; k < 2u; k++) {
+                            uint32_t ph = v->ph[k];
+                            if (z < 4)
+                                w[k] = ph < (uint32_t)(z + 1) * 0x20000000u ? 13 : -13;
+                            else if (z == 4)
+                                w[k] = (int32_t)((ph >> 27) < 16u ? (ph >> 27) : 31u - (ph >> 27)) * 2 - 15;
+                            else if (z == 5)
+                                w[k] = (int32_t)(ph >> 28) * 2 - 15;
+                            else
+                                w[k] = WT[ph >> 27];
+                        }
+                    s = w[0] * 2100 + (w[1] * mixv * 2100) / 160;
                     break;
                 }
                 case 10: {
