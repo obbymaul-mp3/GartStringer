@@ -1276,7 +1276,7 @@ static void vz_flame(int x, int y, int k, int h)
 }
 /* The home page looks out on the world's scene (vz_back drew it), and the scene answers the notes. Each world has its own way:
  * the castle's windows light, the cathedral's candles leap, the dungeon's ghosts rise and fall, the shrine's gem and braziers flare,
- * the forest's fireflies wake, the forge's lava spits. At rest each still moves a little, in steps. */
+ * the forest's fireflies wake, the 8-bit world's gem blocks jump. At rest each still moves a little, in steps. */
 static void vz_home(uint32_t now)
 {
     int w = (int)((uint32_t)ui_world() % FB_NTHEME), n = SCN_NSPOT[w], i, e[16], emax = 0;
@@ -1351,18 +1351,19 @@ static void vz_home(uint32_t now)
                 fb_pset(x, y, ph == 1u ? C_WORLD : C_G3);
             break;
         }
-        default:                                                             /* the forge: a voice throws lava up in an arc; at rest it bubbles */
+        default: {                                                           /* the 8-bit world: gem blocks on the grass; a voice knocks its own into the air */
+            int jump = 0;
             if (ev) {
-                int j;
-                for (j = 0; j < 3; j++) {
-                    int t = (int)((now * 2u + h + (uint32_t)j * 170u) & 511u), hgt = 26 + ev * 5 - j * 6;
-                    int yy = y - hgt * t * (511 - t) / 65280, xx = x + (t - 256) * ((int)(h >> 8 & 15u) - 7) / 96 + j * 3 - 3;
-                    fb_rect(xx - 1, yy - 1, 3, 3, t < 300 ? C_O6 : C_G4);
-                    fb_pset(xx, yy, t < 200 ? C_HOT : C_O7);
-                }
-            } else if (((now >> 8) + h) % 7u == 0u)
-                fb_rect(x + (int)(h & 7u), y - 1, 2, 2, C_O6);
+                int a = SK_SIN[((now * 3u) + h) & 511u];                     /* (half a turn: up and down again) */
+                jump = ((a < 0 ? -a : a) * (10 + ev * 2) / 32768) & ~3;      /* in steps of a cell */
+            }
+            fb_gem(x, y - jump, 8, 8, (uint8_t)(C_G0 + k % 5), ev ? C_HOT : (uint8_t)(C_G0 + k % 5), (uint8_t)(C_GD0 + k % 5));
+            if (ev && jump >= 8)
+                fb_rect(x + 2, y + 6, 4, 2, C_OUT);                          /* its shadow, left on the grass */
+            else if (!ev && ((now >> 9) + h) % 11u == 0u)
+                fb_pset(x + 2, y + 2, C_HOT);                                /* at rest: a glint now and then */
             break;
+        }
         }
     }
 }
